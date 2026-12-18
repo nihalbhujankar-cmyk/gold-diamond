@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gold & Diamond Journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e 0%,#fad0c4 100%);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .container {
+    width: 95%;
+    max-width: 600px;
+    background:#fff;
+    border-radius:18px;
+    padding:20px 24px 28px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.18);
+  }
+  h1,h2,h3 { text-align:center; }
+  .page { display:none; }
+  .page.active { display:block; }
+  .btn {
+    display:inline-block;
+    margin-top:16px;
+    padding:10px 18px;
+    border:none;
+    border-radius:999px;
+    background:#ff4b5c;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    text-align:center;
+  }
+  .btn.secondary { background:#555; }
+  .btn:disabled { opacity:0.5; cursor:not-allowed; }
+  .nav-area { text-align:center; margin-top:18px; }
+  textarea, input[type="number"], input[type="text"] {
+    width:100%; padding:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:15px;
+    margin-top:8px;
+  }
+  .note { font-size:13px; color:#666; margin-top:4px; }
+  .image-box {
+    width:100%;
+    border-radius:16px;
+    overflow:hidden;
+    margin:16px 0;
+    background:#f3f3f3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+    text-align:center;
+  }
+  .image-box img {
+    max-width:100%; height:auto; border-radius:12px;
+  }
+  .poll {
+    margin-top:14px;
+  }
+  .poll label { display:block; margin-bottom:6px; }
+  .quote {
+    font-style:italic;
+    text-align:center;
+    margin:16px 0;
+  }
+  .messages-box {
+    background:#f8f9fa;
+    border-radius:12px;
+    padding:10px;
+    margin-top:10px;
+    font-size:14px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <h2></h2>
+    <p style="text-align:center;">
+      LIKING IS A SPECIAL AND LOVELY ART
+    </p>
+    <div class="image-box">
+      <img src="https://theeasywisdom.com/wp-content/uploads/2021/01/Friendship-between-boy-and-girl-1068x601.jpg"
+           alt="LIKING IS A SPECIAL AND LOVELY ART">
+    </div>
+    <div class="nav-area">
+      <button class="btn" onclick="goToPage(2)">💜❣💙Next💚💛</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <h2>Login</h2>
+    <p>Enter your details:</p>
+
+    <label>Batch Code</label>
+    <input type="text" id="batchCode" placeholder="Batch Code">
+
+    <label>Your Name</label>
+    <input type="text" id="userName" placeholder="Your name">
+
+    <label>Your Roll Number (2 digits)</label>
+    <input type="number" id="userRoll" placeholder="e.g. 07" min="0" max="99">
+    <div class="note">Roll number must be exactly two digits (00–99).</div>
+
+    <div class="nav-area">
+      <button class="btn" onclick="handleLogin()">Next</button>
+    </div>
+
+    <!-- Messages sent TO this user (their gold) -->
+    <div id="myMessages" class="messages-box" style="display:none;"></div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <h2>Quote</h2>
+    <p class="quote">
+      “If you like a flower, you will pluck it. If you love the flower you will water it.”
+    </p>
+    <div class="image-box">
+      <img src="https://hips.hearstapps.com/hmg-prod/images/pvn-quote-cards-linda-grayson-663a7dcf3afc3.jpg" 
+           alt="Love the flower">
+    </div>
+    <div class="nav-area">
+      <button class="btn" onclick="goToPage(4)">Next</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page" id="page4">
+    <h2>Gold is not for free but for five</h2>
+    <p class="quote">
+      “If you want to wish your gold you have to pay money for your gold.”
+    </p>
+    <div class="image-box">
+      <!-- QR image: use direct Google Drive URL or any image host -->
+      <img src="https://drive.google.com/uc?export=view&id=1qK43hIGPR3Nqtyj6Gka1EF9ZK8AYCfIf"
+           alt="Scanner QR">
+    </div>
+
+    <p style="text-align:center;margin-top:10px;">Pay ₹5 to continue.</p>
+    <div style="text-align:center;">
+      <!-- still simulated payment; real UPI is a later step -->
+      <button class="btn" onclick="simulatePayment()">Pay ₹5</button>
+    </div>
+    <p id="paymentMessage" style="margin-top:12px; text-align:center;"></p>
+
+    <div class="nav-area">
+      <button class="btn" id="page4NextBtn" onclick="goToPage(5)" disabled>Next</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5 -->
+  <div class="page" id="page5">
+    <h2></h2>
+    <p>Enter your gold roll number:</p>
+    <input type="number" id="goldRoll" placeholder="Gold roll number">
+    <p style="margin-top:12px;">
+      If you want to tell anything to your cherished person, you can describe it here:
+    </p>
+    <textarea id="messageToGold" rows="5" placeholder="Write your feelings, message, wishes..."></textarea>
+    <div class="nav-area">
+      <button class="btn" onclick="savePage5()">Save & Next</button>
+    </div>
+  </div>
+
+  <!-- PAGE 6 -->
+  <div class="page" id="page6">
+    <h2>Heart Poll</h2>
+    <p class="quote">
+      “You want your roll number should be known to your gold.”
+    </p>
+    <div class="poll">
+      <label><input type="radio" name="heartPoll" value="yes"> Yes</label>
+      <label><input type="radio" name="heartPoll" value="no"> No</label>
+    </div>
+    <div class="note">
+      If yes: data will be marked and shown to your gold (by roll number).<br>
+      If no:  data will be saved but not shown to gold.
+    </div>
+    <div class="nav-area">
+      <button class="btn" onclick="savePage6()">Save & Next</button>
+    </div>
+  </div>
+
+  <!-- PAGE 7 -->
+  <div class="page" id="page7">
+    <h2>Chocolate Poll</h2>
+    <div class="image-box" style="background-image:url('https://images.pexels.com/photos/918327/pexels-photo-918327.jpeg');background-size:cover;background-position:center;color:white;">
+      <h2 style="text-shadow:0 2px 4px rgba(0,0,0,0.6);width:100%;padding:40px 10px;">
+        Appreciating the shiny gold with sweety chocolate directly
+      </h2>
+    </div>
+    <div class="poll">
+      <p>Poll: “Appreciating the shiny gold with sweety chocolate directly”</p>
+      <label><input type="radio" name="chocoPoll" value="yes"> Yes</label>
+      <label><input type="radio" name="chocoPoll" value="no"> No</label>
+    </div>
+    <p>
+      If yes: you have to give directly.<br>
+      If no:  you can give indirectly with the help of another person but should be
+      notified that this is indirect to the gold.
+    </p>
+    <div class="nav-area">
+      <button class="btn" onclick="savePage7()">Save & Finish</button>
+    </div>
+  </div>
+
+  <!-- PAGE 8 -->
+  <div class="page" id="page8">
+    <h2></h2>
+    <p style="text-align:center;">
+      Thanks for your aid.
+    </p>
+    <p style="text-align:center;margin-top:8px;">
+      I hope diamond will be liked by the gold.
+    </p>
+  </div>
+
+</div>
+
+<script>
+  // If running locally with server.js, keep this empty string.
+  // When you deploy to Render/Railway, set it to "https://yourapp.onrender.com".
+  const API_BASE = "";
+
+  let currentUser = {
+    batch: null,
+    name: null,
+    roll: null,
+    paid: false,
+    goldRoll: null,
+    messageToGold: null,
+    heartPoll: null,
+    chocoPoll: null
+  };
+
+  function goToPage(n) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(p => p.classList.remove('active'));
+    const next = document.getElementById('page' + n);
+    if (next) next.classList.add('active');
+  }
+
+  // LOGIN + show messages for this gold
+  async function handleLogin() {
+    const batch = document.getElementById('batchCode').value.trim();
+    const name  = document.getElementById('userName').value.trim();
+    let roll    = document.getElementById('userRoll').value.trim();
+
+    if (!batch || !name || roll === "") {
+      alert("Please enter batch code, name and roll number.");
+      return;
+    }
+    if (roll.length === 1) roll = "0" + roll;
+    if (!/^\d{2}$/.test(roll)) {
+      alert("Roll number must be exactly 2 digits (00–99).");
+      return;
+    }
+
+    currentUser.batch = batch;
+    currentUser.name  = name;
+    currentUser.roll  = roll;
+
+    // Ask backend for all messages where THIS roll is gold_roll and heart_poll = 'yes'
+    try {
+      const res = await fetch(API_BASE + "/api/my-messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ batch, roll })
+      });
+      const data = await res.json();
+
+      const box = document.getElementById("myMessages");
+      if (data.success && data.messages && data.messages.length > 0) {
+        const html = [
+          "<strong>People who chose you as gold (in this batch):</strong><br><br>",
+          ...data.messages.map(m =>
+            "Roll <b>" + m.fromRoll + "</b> likes you and says:<br>“" +
+            m.message + "”<br><br>"
+          )
+        ].join("");
+
+        box.style.display = "block";
+        box.innerHTML = html;
+      } else {
+        box.style.display = "none";
+        box.innerHTML = "";
+      }
+    } catch (e) {
+      console.error(e);
+      const box = document.getElementById("myMessages");
+      box.style.display = "none";
+      box.innerHTML = "";
+    }
+
+    goToPage(3);
+  }
+
+  // Simulated payment (sets paid flag)
+  async function simulatePayment() {
+    if (!currentUser.batch || !currentUser.roll) {
+      alert("Please log in first.");
+      return;
+    }
+    try {
+      const res = await fetch(API_BASE + "/api/pay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          batch: currentUser.batch,
+          roll: currentUser.roll
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        currentUser.paid = true;
+        document.getElementById("paymentMessage").textContent =
+          "Thanks for your interest. Your gold is so lucky for having a diamond.";
+        document.getElementById("page4NextBtn").disabled = false;
+      } else {
+        document.getElementById("paymentMessage").textContent =
+          "Payment failed.";
+        currentUser.paid = false;
+        document.getElementById("page4NextBtn").disabled = true;
+      }
+    } catch (e) {
+      console.error(e);
+      document.getElementById("paymentMessage").textContent =
+        "Error contacting payment server.";
+    }
+  }
+
+  function savePage5() {
+    const goldRoll = document.getElementById('goldRoll').value.trim();
+    const msg = document.getElementById('messageToGold').value.trim();
+    if (!goldRoll || msg === "") {
+      alert("Please enter gold roll number and your message.");
+      return;
+    }
+    currentUser.goldRoll = goldRoll;
+    currentUser.messageToGold = msg;
+    goToPage(6);
+  }
+
+  function savePage6() {
+    const sel = document.querySelector('input[name="heartPoll"]:checked');
+    if (!sel) {
+      alert("Please answer the poll (yes or no).");
+      return;
+    }
+    currentUser.heartPoll = sel.value;
+    goToPage(7);
+  }
+
+  async function savePage7() {
+    const sel = document.querySelector('input[name="chocoPoll"]:checked');
+    if (!sel) {
+      alert("Please answer the chocolate poll (yes or no).");
+      return;
+    }
+    currentUser.chocoPoll = sel.value;
+
+    if (!currentUser.paid) {
+      alert("You must complete payment first.");
+      goToPage(4);
+      return;
+    }
+
+    try {
+      const res = await fetch(API_BASE + "/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          batch: currentUser.batch,
+          roll: currentUser.roll,
+          goldRoll: currentUser.goldRoll,
+          messageToGold: currentUser.messageToGold,
+          heartPoll: currentUser.heartPoll,
+          chocoPoll: currentUser.chocoPoll,
+          paid: currentUser.paid
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        goToPage(8);
+      } else {
+        alert("Error saving data: " + (data.error || "Unknown error"));
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Network/server error while saving data.");
+    }
+  }
+</script>
+</body>
+</html>
